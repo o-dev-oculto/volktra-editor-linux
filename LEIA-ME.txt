@@ -1,0 +1,57 @@
+VolktraEditor - editor de videos para redes sociais (versao Linux)
+==================================================================
+
+COMO COMECAR
+  1. Abra um terminal dentro da pasta do VolktraEditor (no gerenciador de
+     arquivos: botao direito > "Abrir no terminal") e rode (so na primeira vez):
+         bash "Instalar VolktraEditor.sh"
+     Ou: botao direito no "Instalar VolktraEditor.sh" > "Executar como
+     programa" (ele abre o terminal sozinho).
+     O instalador baixa o Node.js (so para o seu usuario, sem senha) e oferece
+     instalar o que faltar do sistema (zenity, secret-tool...) - nessa parte
+     ele pede a sua senha.
+  2. Abra pelo "VolktraEditor" do menu de aplicativos (ou da Area de
+     Trabalho), ou rode ./"Abrir VolktraEditor.sh". O programa abre numa
+     janela propria.
+     Para fechar, e so fechar a janela. Se tiver um video sendo editado ou um
+     upload em andamento, ele termina em segundo plano antes de fechar.
+     Se der algum problema ao abrir, o registro fica em
+     ~/.config/VolktraEditor/servidor.log
+
+FONTES
+  A legenda padrao usa a Arial Black, que e da Microsoft e nao vem no Linux.
+  No Ubuntu/Debian o instalador oferece o pacote ttf-mscorefonts-installer.
+  Sem ela, a legenda usa a Montserrat Black (parecida, livre).
+
+ATUALIZAR (versao nova)
+  Seus videos, projetos, sons, fontes e marcas NAO sao mexidos.
+  A versao nova vem sempre do GitHub (github.com/o-dev-oculto/volktra-editor-linux).
+  - Rode o "Atualizar VolktraEditor.sh" (na pasta do programa):
+    confere no GitHub, mostra o que mudou e atualiza. Se a pasta foi baixada
+    com "git clone", ele usa o git; se foi baixada como .zip, baixa o .zip
+    novo do GitHub. Arquivos do programa que voce mudou (estilos criados por
+    voce) ficam guardados em projetos/atualizacao-.../ para o Claude trazer
+    de volta (menu Atualizacoes).
+  - Pelo programa: menu "Atualizacoes" > "Procurar atualizacao" > "Atualizar
+    agora". Ele fecha, atualiza e abre sozinho.
+  - NAO instale do zero por cima.
+
+ONDE FICAM OS SEUS VIDEOS
+  Tudo o que voce cria fica na pasta "projetos":
+    projetos/video-<nome>/   um video (original, video_editado.mp4, legenda.srt)
+    projetos/voz-<nome>/     uma narracao aprimorada
+
+EXEMPLOS
+  A pasta "exemplos" tem modelos prontos. Os videos animados (inclusive com
+  elementos 3D) tem um atalho "Gerar exemplo ....sh" para ver o resultado.
+
+AS OUTRAS PASTAS (nao precisa mexer)
+  licencas/      licencas das fontes e das bibliotecas usadas
+  motor/         o programa que edita os videos
+  interface/     a tela do VolktraEditor
+  fontes/        as fontes da legenda
+  sons/          seus efeitos e musicas importados (menu Sons e musicas)
+  cenas/         cenas de video animado que o Claude criou para voce (menu Cenas)
+  modelos-voz/   reconhecimento de fala (baixado pelo instalador)
+  node_modules/  bibliotecas (o instalador refaz se apagar)
+  .claude/       instrucoes do assistente Claude Code
