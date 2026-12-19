@@ -575,18 +575,32 @@ Prévias reais, geradas pelo motor (cada estilo também sai deitado, em 16:9):
 
 ### Como instalar o Kit Premium
 
-Quem compra recebe o arquivo **`VolktraEditor-Kit-Premium-<versão>.zip`**. Dentro dele vêm:
+Quem compra recebe o arquivo do kit para Linux: **`VolktraEditor-Kit-Premium-<versão>-Linux.zip`** (o kit sem "-Linux" no nome é o do
+Windows). Dentro dele vêm:
 
 ```
-VolktraEditor-Kit-Premium-1.1.1\
-├─ Instalar Kit Premium.bat
+VolktraEditor-Kit-Premium-1.1.1-Linux/
+├─ Instalar Kit Premium.sh
 ├─ LEIA-ME do Kit Premium.txt
-└─ premium\                  ← é ESTA pasta que vai para dentro do VolktraEditor
+└─ premium/                  ← é ESTA pasta que vai para dentro do VolktraEditor
 ```
 
-> No Linux, o "Instalar Kit Premium" automático ainda não existe (o do .zip é para Windows). Use o jeito abaixo: é só copiar uma pasta.
+**Jeito fácil (recomendado)**
 
-**Como instalar no Linux (copiar a pasta)**
+1. Extraia o `.zip` em qualquer pasta (ex.: Downloads).
+2. Abra um terminal na pasta extraída e rode **`bash "Instalar Kit Premium.sh"`** (ou botão direito no arquivo >
+   "Executar como programa": ele abre um terminal sozinho).
+3. Ele procura o VolktraEditor no seu computador (a pasta acima do kit, o atalho `VolktraEditor` do menu de aplicativos e as pastas
+   comuns) e pergunta se é ali que vai o kit (achou mais de um: você escolhe qual).
+   - **Ainda não tem o VolktraEditor?** Ele oferece baixar do GitHub (`github.com/o-dev-oculto/volktra-editor-linux`, com o git se você
+     tiver; senão, o `.tar.gz`) e roda o `Instalar VolktraEditor.sh` antes de instalar o kit.
+   - **Baixou o VolktraEditor mas nunca rodou o instalador dele?** O instalador do kit percebe e roda o do programa primeiro.
+   - **Achou só o VolktraEditor de outro sistema** (a pasta do Windows, com os `.bat`)? Ele avisa: no Linux o kit vai na versão para Linux.
+4. Abra o VolktraEditor pelo menu de aplicativos (se já estava aberto, feche e abra de novo). Pronto: os estilos,
+   transições, músicas, efeitos, temas de legenda, fontes e modelos do kit já aparecem nos menus. Os exemplos de cada estilo têm o
+   atalho `premium/exemplos/animado-<estilo>/Gerar exemplo animado-<estilo>.sh`.
+
+**Jeito manual (copiar a pasta)**
 
 1. Extraia o `.zip`.
 2. Abra a pasta extraída e **copie a pasta `premium`** (a de dentro, não a pasta `VolktraEditor-Kit-Premium-…` inteira)

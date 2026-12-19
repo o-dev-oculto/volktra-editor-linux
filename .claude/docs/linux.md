@@ -56,14 +56,18 @@ Rodar este roteiro no **Ubuntu 24.04** e no **Fedora** (de preferência um com G
 8. Atualizações: "Atualizar agora" (abre um terminal com o andamento e reabre o programa) e o `Atualizar VolktraEditor.sh`.
 
 ## Conhecido / a fazer
-- **Repositório de atualização**: `REPO` no `motor/atualizar.mjs` está como `o-dev-oculto/volktra-editor-linux`: trocar pelo endereço
-  real quando o repositório for criado (o README e o LEIA-ME citam o mesmo endereço).
+- **Repositório de atualização**: `REPO` no `motor/atualizar.mjs` = `o-dev-oculto/volktra-editor-linux` (o repositório desta versão; o README,
+  o LEIA-ME e o instalador do Kit Premium citam o mesmo endereço). Mudou o repositório → trocar nos quatro.
 - **Placa AMD/Intel (VAAPI)**: ainda não. Sem NVIDIA, o vídeo sai pelo x264 (funciona, mais lento). Para usar: `h264_vaapi` com
   `-vaapi_device /dev/dri/renderD128` e `format=nv12,hwupload` no fim do filtro de cada script — mexe nos filtros, testar com calma.
   Conferir também se o ffmpeg do `ffmpeg-static` do Linux tem o NVENC (se não tiver, o instalador avisa "x264").
 - **Chromium das distribuições** (snap do Ubuntu, `chromium` do Fedora/Arch) não é usado para desenhar os quadros (o Playwright só
   conhece os canais chrome/msedge e o Chromium dele). A janela do programa usa, se for o único navegador.
-- **Instalador do Kit Premium para Linux** (`Instalar Kit Premium.sh`): ainda não existe; por enquanto, copiar a pasta `premium`.
+- **Instalador do Kit Premium para Linux** (`Instalar Kit Premium.sh`, na raiz do `VolktraEditor-Kit-Premium-<versão>-Linux.zip`):
+  mesmo papel do `.bat` + `instalar-kit.ps1` do Windows (acha o VolktraEditor, baixa do GitHub `o-dev-oculto/volktra-editor-linux` se faltar,
+  roda o `Instalar VolktraEditor.sh` se ele não terminou, depois `node premium/instalar-kit.mjs --pasta X`). Escrito e testado no
+  Git Bash do Windows; **ainda não rodou num Linux de verdade** — testar: kit extraído dentro e fora da pasta do programa, sem o
+  programa (baixa e instala), a janela de escolher pasta (zenity/kdialog), o "Executar como programa".
 - Textos que o programa manda para o Claude (prompts em `interface/*.mjs`) ainda escrevem caminhos com `\`: o CLAUDE.md avisa o Claude
   para trocar por `/`. Limpar aos poucos.
 - Prévias da tela que desenham com `"Arial Black"` pelo nome no CSS/canvas (ex.: miniaturas de estilos) caem na fonte padrão do
