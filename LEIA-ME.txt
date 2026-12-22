@@ -10,6 +10,7 @@ COMO COMECAR
      O instalador baixa o Node.js (so para o seu usuario, sem senha) e oferece
      instalar o que faltar do sistema (zenity, secret-tool...) - nessa parte
      ele pede a sua senha.
+     No fim o programa abre e ajuda a escolher a IA e entrar na sua conta.
   2. Abra pelo "VolktraEditor" do menu de aplicativos (ou da Area de
      Trabalho), ou rode ./"Abrir VolktraEditor.sh". O programa abre numa
      janela propria.
@@ -22,6 +23,11 @@ FONTES
   A legenda padrao usa a Arial Black, que e da Microsoft e nao vem no Linux.
   No Ubuntu/Debian o instalador oferece o pacote ttf-mscorefonts-installer.
   Sem ela, a legenda usa a Montserrat Black (parecida, livre).
+
+ALGO NAO FUNCIONA?
+  Menu "Saude do programa" > "Consertar o VolktraEditor". Ele fecha, reinstala
+  as bibliotecas, confere tudo e abre de novo. Seus videos nao sao mexidos.
+  Se o programa nem abre, rode o "Instalar VolktraEditor.sh" de novo.
 
 ATUALIZAR (versao nova)
   Seus videos, projetos, sons, fontes e marcas NAO sao mexidos.

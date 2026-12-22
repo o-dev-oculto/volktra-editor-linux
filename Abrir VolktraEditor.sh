@@ -21,13 +21,22 @@ avisar() {
   fi
 }
 
-if ! node -v >/dev/null 2>&1 || [ ! -d node_modules/ffmpeg-static ]; then
-  avisar "O VolktraEditor ainda não foi instalado neste computador. Abra um terminal na pasta do VolktraEditor, rode ./\"Instalar VolktraEditor.sh\" e depois abra de novo."
+if ! node -v >/dev/null 2>&1; then
+  T="Falta o Node.js, o programa que roda o VolktraEditor. Instalar agora?"
+  if [ $SEM_TERMINAL -eq 1 ]; then
+    # o instalador abre um terminal sozinho
+    if command -v zenity >/dev/null 2>&1; then zenity --question --title="VolktraEditor" --text="$T" --width=420 2>/dev/null && exec bash "./Instalar VolktraEditor.sh" </dev/null
+    elif command -v kdialog >/dev/null 2>&1; then kdialog --title "VolktraEditor" --yesno "$T" 2>/dev/null && exec bash "./Instalar VolktraEditor.sh" </dev/null
+    else avisar "Falta o Node.js. Abra um terminal na pasta do VolktraEditor e rode ./\"Instalar VolktraEditor.sh\"."; fi
+  else
+    read -r -p " $T (S/N) " r; [[ "$r" =~ ^[sS] ]] && exec bash "./Instalar VolktraEditor.sh"
+  fi
   exit 1
 fi
 
-# atualização confirmada na tela que ainda não foi aplicada (ou que parou no meio): aplica antes de abrir
-if [ -f "$DADOS/atualizacao/aplicar.json" ] || [ -f "$DADOS/atualizacao/aplicando.json" ]; then node motor/atualizar.mjs --aplicar; fi
+# atualização que ficou pela metade ou biblioteca faltando: conserta mostrando o andamento e já abre o programa (sai com 10)
+node motor/oficina.mjs --se-precisar --janela
+[ $? -eq 10 ] && exit 0
 
 # abre como programa: o servidor roda separado e fecha junto com a janela (registro em ~/.config/VolktraEditor/servidor.log)
 node interface/servidor.mjs --janela

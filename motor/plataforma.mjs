@@ -370,22 +370,3 @@ export function pastaAreaDeTrabalho() {
   }
   return fs.existsSync(p) ? p : null;
 }
-
-/**
- * Abre uma janela de terminal mostrando o andamento gravado num arquivo (atualização do programa).
- * Mac: Terminal.app · Linux: o primeiro terminal que existir (GNOME, KDE, Xfce, MATE, Ptyxis, Console, Tilix, padrão do Debian, xterm).
- */
-export function abrirTerminalComLog(arqLog) {
-  if (MAC) {
-    spawn('osascript', ['-e', `tell application "Terminal" to do script "tail -n +1 -f " & quoted form of "${arqLog.replace(/"/g, '\\"')}"`], { detached: true, stdio: 'ignore' }).unref();
-    return true;
-  }
-  if (!LINUX) return false;
-  const cmd = ['tail', '-n', '+1', '-f', arqLog];
-  const jeitos = [['gnome-terminal', ['--', ...cmd]], ['konsole', ['-e', ...cmd]], ['xfce4-terminal', ['-x', ...cmd]], ['mate-terminal', ['-x', ...cmd]],
-    ['ptyxis', ['--', ...cmd]], ['kgx', ['--', ...cmd]], ['tilix', ['--', ...cmd]], ['x-terminal-emulator', ['-e', ...cmd]], ['xterm', ['-e', ...cmd]]];
-  const achado = jeitos.find(([t]) => acharPrograma(t));
-  if (!achado) return false;
-  spawn(achado[0], achado[1], { detached: true, stdio: 'ignore' }).unref();
-  return true;
-}

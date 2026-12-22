@@ -53,7 +53,9 @@ Rodar este roteiro no **Ubuntu 24.04** e no **Fedora** (de preferência um com G
    "mostrar no gerenciador de arquivos" (arquivo selecionado).
 7. Banco de mídia (chave Pexels no chaveiro), Cortes de live (yt-dlp_linux baixa sozinho), Gravar narração (permissão de microfone
    no Chrome; PipeWire/PulseAudio).
-8. Atualizações: "Atualizar agora" (abre um terminal com o andamento e reabre o programa) e o `Atualizar VolktraEditor.sh`.
+8. Atualizações: "Atualizar agora" (as etapas aparecem na mesma janela), "Voltar para a versão anterior", o botão "Consertar" e o `Atualizar VolktraEditor.sh`.
+9. Assistentes de IA: instalar (vai para `~/.local/bin`), entrar na conta de cada uma (a página abre sozinha), Testar, Cancelar no meio (não pode
+   sobrar processo) e a chave do Gemini (secret-tool). Boas-vindas numa pasta nova, com o download dos modelos de fala.
 
 ## Conhecido / a fazer
 - **Repositório de atualização**: `REPO` no `motor/atualizar.mjs` = `o-dev-oculto/volktra-editor-linux` (o repositório desta versão; o README,
