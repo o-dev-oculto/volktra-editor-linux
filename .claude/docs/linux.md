@@ -13,6 +13,7 @@ Tudo em **`motor/plataforma.mjs`**. O resto do programa só chama as funções d
 | Dados fora da pasta do programa | `~/.config/VolktraEditor` (ou `$XDG_CONFIG_HOME`) | `PASTA_APP` |
 | Node.js do instalador | `~/.local/share/VolktraEditor/node` (+ atalhos em `~/.local/bin`) | `PASTA_NODE_LINUX` |
 | npm / npx | `npm` / `npx` | `NPM`, `NPX` |
+| Notificação "vídeo pronto" | `notify-send` (sem ele, só não avisa) | `notificar()` |
 | Placa de vídeo | NVENC (NVIDIA) → x264 | `codecsVideo(listaDoWindows)` |
 | Navegador que desenha os quadros | Chrome → Chromium do Playwright → Edge; ANGLE em OpenGL | `CANAIS_NAVEGADOR`, `ARGS_GPU_NAVEGADOR` |
 | Janela do programa (modo --app) | google-chrome, chromium, microsoft-edge, brave (pelo `which`); `--class=VolktraEditor` | `acharNavegador()` |
