@@ -73,10 +73,14 @@ A escolha vale para tudo que o app pede à IA: Editar agora, ajustes, cortes (e 
 
 - As outras IAs **não leem o CLAUDE.md nem têm a ferramenta Skill**: no modo agente o pedido começa com um preâmbulo
   (`PREAMBULO_OUTRAS`) mandando ler o CLAUDE.md e tratar "use a skill X" como "leia `.claude\skills\X\SKILL.md`".
+- **Claude enxuto** (para gastar menos): no modo agente ele abre só com as ferramentas que a edição usa (`--tools`, `CONJUNTO_CLAUDE`) e sem os conectores
+  da conta do usuário (`--strict-mcp-config`): cada conector põe instruções na conversa, relidas a cada passo. As configurações e o modelo do usuário
+  continuam valendo. `NAO_LER_CLAUDE` = arquivos de medição que ele não pode abrir (`trabalho\visual.json`). Ferramenta nova que a edição precisar = pôr
+  em `CONJUNTO_CLAUDE` e em `FERRAMENTAS_CLAUDE`.
 - **Codex no Windows**: sem sandbox do Windows configurado, o `codex exec` pede aprovação para cada comando e recusa todos (nem o `node` abre).
   Por isso o modo agente liga o **MXC** (`features.prefer_mxc=true`; sem administrador). Não usar `windows.sandbox="unelevated"`: o node abre, mas não
   consegue abrir navegador nem ffmpeg (EPERM). Se TODOS os comandos forem recusados, a tela mostra `CODEX_BLOQUEADO` (atualizar o Codex e o sistema).
-  Dá para testar sem conta: `codex sandbox -c windows.sandbox="mxc" -c sandbox_mode="workspace-write" -- node motor/animado.mjs --pasta video-X`.
+  Dá para testar sem conta: `codex sandbox -c windows.sandbox="mxc" -c sandbox_mode="workspace-write" -- node motor/finalizar.mjs --pasta video-X`.
 - Opção que depende da versão do programa só entra se o `--help` dele mostrar (`temOpcao`): opção desconhecida = erro e nada roda.
 - Modo **imagem** (Claude por código, Antigravity e Codex; "Criar com IA" da Thumbnail, `interface\imagem-ia.mjs`): ver `.claude\docs\thumbnail-gravar.md`.
 - Modelos do Codex e do Antigravity vêm do próprio programa (`codex debug models`, `agy models`); sem eles, só "Padrão da conta".
@@ -95,8 +99,7 @@ A escolha vale para tudo que o app pede à IA: Editar agora, ajustes, cortes (e 
   3. "Editar agora" num vídeo curto de teste → confere: lê o CLAUDE.md e as skills, roda o motor (render com navegador e ffmpeg
      dentro do sandbox do Codex), as etapas aparecem na tela, o resultado sai e o resumo final chega;
   4. cancelar no meio (o `matarArvore` encerra a IA e o que ela abriu).
-- Pontos a conferir no teste: nomes dos campos do JSON de cada um (`ler()` de cada adaptador), se o Codex no Windows deixa o
-  render rodar com `workspace-write`, e se o Antigravity aceita o pedido só pela entrada. Gemini e Antigravity no agente rodam sem
+- Pontos a conferir no teste: nomes dos campos do JSON de cada um (`ler()` de cada adaptador), e se o Antigravity aceita o pedido só pela entrada. Gemini e Antigravity no agente rodam sem
   pedir aprovação (o Claude tem lista fechada): trocar por regras de permissão deles quando der.
 
 - **Versão Linux: escrita no Windows, ainda não rodou num Linux de verdade** (nem com o Claude Code). Conferir também o instalador
