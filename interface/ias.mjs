@@ -202,6 +202,8 @@ const PREAMBULO_OUTRAS = (nome) => [
   '',
 ].join('\n').replace(/\\(?=[\w*.])/g, WINDOWS ? '\\' : '/');
 
+const CODEX_BLOQUEADO = 'O Codex não conseguiu rodar nenhum comando neste computador: a proteção dele (sandbox) recusou todos. Abra o menu "Assistentes de IA", clique em "Procurar atualização" no Codex, instale também as atualizações do sistema e tente de novo. Se continuar, escolha outra IA.';
+
 const ADAPTADORES = {
   claude: {
     nome: 'Claude Code', curto: 'Claude', empresa: 'Anthropic', comando: 'claude', versao: [['--version']],
@@ -256,6 +258,8 @@ const ADAPTADORES = {
 
   // Codex CLI (OpenAI): codex exec --json, pedido pela entrada ("-"). Agente = sandbox workspace-write (só escreve na pasta do
   // VolktraEditor) com rede liberada para o motor (o navegador do render fala com 127.0.0.1). Lê AGENTS.md, não o CLAUDE.md.
+  // Windows: sem um sandbox configurado o Codex pede aprovação para CADA comando e, sem ninguém para responder, recusa todos ("approval
+  // request failed": nem o node abre). O MXC roda sem administrador e deixa o node abrir o navegador e o ffmpeg (o "unelevated" não deixa: EPERM).
   codex: {
     nome: 'Codex', curto: 'Codex', empresa: 'OpenAI', comando: 'codex', versao: [['--version']],
     conta: 'conta ChatGPT (Plus, Pro, Business...) ou chave da API da OpenAI',
@@ -269,16 +273,21 @@ const ADAPTADORES = {
     esforcoOk: () => true, // vai como configuração (-c), não como opção
     args(modo, { modelo, esforco, imagens = [] }) {
       return ['exec', '--json', ...imagens.flatMap((n) => ['--image', n]), '--skip-git-repo-check',
-        ...(modo === 'agente' ? ['--sandbox', 'workspace-write', '-c', 'sandbox_workspace_write.network_access=true']
+        ...(modo === 'agente' ? ['--sandbox', 'workspace-write', '-c', 'sandbox_workspace_write.network_access=true',
+          ...(WINDOWS ? ['-c', 'features.prefer_mxc=true', '-c', 'suppress_unstable_features_warning=true'] : [])]
           : ['--sandbox', 'read-only', ...(temOpcao('codex', ['exec'], '--ephemeral') ? ['--ephemeral'] : [])]),
         ...(modelo ? ['-m', modelo] : []), ...(esforco ? ['-c', `model_reasoning_effort=${esforco}`] : []), '-'];
     },
     preambulo: true,
+    // nenhum comando rodou e houve recusa (o Codex antigo só conta isso no stderr: "rejected: blocked by policy")
+    problemaNoFim: (s, stderr) => (!s.rodou && (s.recusado || /rejected: blocked by policy|approval request failed/i.test(stderr)) ? CODEX_BLOQUEADO : ''),
     ler(j, s) {
       const ev = [], it = j.item || {};
       if (j.type === 'thread.started') ev.push({ tipo: 'init', modelo: '', conversa: j.thread_id || '' });
       if (j.type === 'item.started' && it.type === 'command_execution') ev.push({ tipo: 'ferramenta', ...normalizarFerramenta('shell', { command: it.command }) });
       if (j.type === 'item.completed') {
+        // recusado antes de abrir = "failed" sem código de saída (comando que rodou e deu erro tem código)
+        if (it.type === 'command_execution') { if (it.status === 'failed' && it.exit_code == null) s.recusado = true; else s.rodou = true; }
         if (it.type === 'agent_message' && String(it.text || '').trim()) ev.push({ tipo: 'mensagem', texto: String(it.text).trim() });
         if (it.type === 'reasoning') ev.push({ tipo: 'pensando' });
         if (it.saved_path || it.savedPath) ev.push({ tipo: 'arquivo', caminho: String(it.saved_path || it.savedPath) }); // imagem criada
@@ -608,6 +617,8 @@ export function rodarIA({ ia, modo = 'pergunta', prompt, cwd, modelo = '', esfor
       if (feito) return; feito = true;
       if (resto.trim()) { try { for (const ev of A.ler(JSON.parse(resto), s)) tratar(ev); } catch {} }
       soltar();
+      const problema = modo === 'agente' && A.problemaNoFim?.(s, stderr);
+      if (problema) { s.falhou = true; erros.unshift(problema); aoEvento({ tipo: 'erro', texto: problema }); }
       const okFinal = codigo === 0 && !s.falhou && (final ? final.ok !== false : true);
       // links markdown para arquivos ([x](file:///...)) viram só o nome: a tela mostra texto simples
       const limpo = (x) => String(x || '').replace(/\[([^\]]+)\]\(file:\/\/\/[^)]*\)/g, '$1').trim();

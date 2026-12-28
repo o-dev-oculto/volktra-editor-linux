@@ -67,12 +67,16 @@ A escolha vale para tudo que o app pede à IA: Editar agora, ajustes, cortes (e 
 | IA | Comando | Agente | Pergunta | Andamento |
 |---|---|---|---|---|
 | Claude Code | `claude -p` | `--permission-mode acceptEdits` + lista fechada de ferramentas (só node) | `--tools ""` | stream-json |
-| Codex | `codex exec --json -` | `--sandbox workspace-write` + rede liberada (render fala com 127.0.0.1) | `--sandbox read-only --ephemeral` | JSONL (`item.*`, `turn.*`) |
+| Codex | `codex exec --json -` | `--sandbox workspace-write` + rede liberada (render fala com 127.0.0.1); no Windows, `features.prefer_mxc=true` | `--sandbox read-only --ephemeral` | JSONL (`item.*`, `turn.*`) |
 | Antigravity | `agy --input-format stream-json --output-format stream-json` | `--dangerously-skip-permissions` | sem permissões (o agy pula as ações) | `init` / `step_update` / `result` |
 | Gemini CLI | `gemini -o stream-json -p "Siga o pedido acima."` (pedido pela entrada) | `--approval-mode yolo` | `--approval-mode default` | `init` / `message` / `tool_use` / `result` |
 
 - As outras IAs **não leem o CLAUDE.md nem têm a ferramenta Skill**: no modo agente o pedido começa com um preâmbulo
   (`PREAMBULO_OUTRAS`) mandando ler o CLAUDE.md e tratar "use a skill X" como "leia `.claude\skills\X\SKILL.md`".
+- **Codex no Windows**: sem sandbox do Windows configurado, o `codex exec` pede aprovação para cada comando e recusa todos (nem o `node` abre).
+  Por isso o modo agente liga o **MXC** (`features.prefer_mxc=true`; sem administrador). Não usar `windows.sandbox="unelevated"`: o node abre, mas não
+  consegue abrir navegador nem ffmpeg (EPERM). Se TODOS os comandos forem recusados, a tela mostra `CODEX_BLOQUEADO` (atualizar o Codex e o sistema).
+  Dá para testar sem conta: `codex sandbox -c windows.sandbox="mxc" -c sandbox_mode="workspace-write" -- node motor/animado.mjs --pasta video-X`.
 - Opção que depende da versão do programa só entra se o `--help` dele mostrar (`temOpcao`): opção desconhecida = erro e nada roda.
 - Modo **imagem** (Claude por código, Antigravity e Codex; "Criar com IA" da Thumbnail, `interface\imagem-ia.mjs`): ver `.claude\docs\thumbnail-gravar.md`.
 - Modelos do Codex e do Antigravity vêm do próprio programa (`codex debug models`, `agy models`); sem eles, só "Padrão da conta".
